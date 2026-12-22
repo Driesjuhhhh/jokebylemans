@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Areca pulled content and media
+src/generated/content/*
+!src/generated/content/areca.gen.ts
+src/generated/site.json
+public/areca

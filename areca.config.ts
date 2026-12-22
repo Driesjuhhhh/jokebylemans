@@ -28,6 +28,7 @@ export default defineSiteContent({
     },
     radio: {
       label: 'Radio',
+      previewPath: '/',
       fields: [
         text('title', 'Titel', true),
         area('text', 'Tekst'),
@@ -41,6 +42,7 @@ export default defineSiteContent({
     },
     contact: {
       label: 'Contact',
+      previewPath: '/',
       fields: [text('title', 'Titel', true), area('text', 'Tekst'), text('email', 'E-mailadres', true)],
     },
   },

@@ -4,9 +4,7 @@ import SlideSection from './SlideSection.vue'
 const emit = defineEmits<{
   openReconstructie: []
 }>()
-
-import batacCutting from '../../assets/batac-cutting.webp'
-import pxlMicImage from '../../assets/rm-mic.webp'
+import { site } from '../../content'
 
 type EducationItem = {
   period: string
@@ -20,30 +18,17 @@ type EducationItem = {
   hasMoreInfo?: boolean
 }
 
-const educations: EducationItem[] = [
-  {
-    period: '2022 - 2025',
-    institution: 'Hogeschool PXL',
-    program: 'Communicatie',
-    description:
-      'Tijdens deze opleiding (her)ontdekte ik mijn passie voor taal en presenteren. Ik begon mijn eigen radioprogramma; zowel op PXL Radio als op Radio Mol. ',
-    highlight: 'Start van mijn eigen radioprogramma op PXL Radio en Radio Mol.',
-    imageSrc: pxlMicImage,
-    imageAlt: 'Joke met microfoon in PXL-studio',
-  },
-  {
-    period: '2025 - 2026',
-    institution: 'Thomas More',
-    program: 'BATAC - Multicamera',
-    description: 'Tijdens deze opleiding leerde ik enorm veel bij over hoe tv-programma’s achter de schermen gemaakt worden; zowel op productioneel als redactioneel vlak. Ik verbreedde hierdoor mijn kennis over het medialandschap én legde connecties.',
-    highlight: 'Een eigen studioshow!',
-    imageSrc: batacCutting,
-    imageAlt: 'Joke in de studio van Radio Mol',
-    imagePositionClass: 'object-[50%_61%]',
-    hasMoreInfo: true,
-  },
-
-]
+const educations: EducationItem[] = site.education.map((item) => ({
+  period: item.period ?? '',
+  institution: item.institution,
+  program: item.program ?? '',
+  description: item.description ?? '',
+  highlight: item.highlight ?? '',
+  imageSrc: item.image?.url ?? '',
+  imageAlt: item.image?.alt ?? '',
+  imagePositionClass: item.image?.url.includes('batac-cutting') ? 'object-[50%_61%]' : undefined,
+  hasMoreInfo: item.hasMoreInfo ?? false,
+}))
 
 </script>
 

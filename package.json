@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "generate:seo": "node scripts/generate-seo-pages.mjs",
+    "content": "areca pull && node scripts/cms-content.mjs",
+    "prebuild": "npm run content",
     "build": "npm run generate:seo && vue-tsc -b && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",

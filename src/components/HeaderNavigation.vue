@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { site } from '../content'
+
 const links = [
   { href: '#wie-ben-ik', label: 'Wie ben ik' },
   { href: '#opleiding', label: 'Opleiding' },
@@ -32,7 +34,7 @@ const links = [
       <ul class="order-2 ml-auto hidden items-center gap-2 md:order-3 md:ml-0 md:flex">
         <li>
           <a
-            href="https://www.instagram.com/blokkemetjokke/"
+            :href="site.home.instagramUrl ?? undefined"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -47,7 +49,7 @@ const links = [
         </li>
         <li>
           <a
-            href="https://www.linkedin.com/in/joke-bylemans-04088025b/"
+            :href="site.home.linkedinUrl ?? undefined"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
