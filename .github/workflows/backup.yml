@@ -1,0 +1,48 @@
+name: CMS backup
+
+# Go live starts a Cloudflare Pages build, and Cloudflare reports it to GitHub as a check run.
+# A push also starts one, but then the content is unchanged and nothing is committed.
+# check_run workflows only run from the default branch, so this file has to be on main.
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+concurrency: cms-backup
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.name == 'Cloudflare Pages: jokebylemans-cms' && github.event.check_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cms
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Pull the release the site was built from: the CMS marks it live only a little later.
+      - run: |
+          ARECA_SNAPSHOT_ID=$(curl -fsS "$HEALTH_URL" | jq -re .publicationId)
+          export ARECA_SNAPSHOT_ID
+          npx areca pull && node scripts/backup.mjs
+        env:
+          HEALTH_URL: https://cmssite.jokebylemans.be/api/health
+          ARECA_CMS_URL: ${{ secrets.ARECA_CMS_URL }}
+          ARECA_SITE_TOKEN: ${{ secrets.ARECA_SITE_TOKEN }}
+      - name: Commit if the content changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add backup
+          git diff --cached --quiet && exit 0
+          # CF-Pages-Skip: a backup is not a reason to rebuild the site.
+          git commit -m '[CF-Pages-Skip] backup: CMS content'
+          git push
